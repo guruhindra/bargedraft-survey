@@ -1,0 +1,11 @@
+{
+  "appId": "id.bargedraft.survey",
+  "appName": "BargeDraft Survey",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "BargeDraft Survey",
+  "short_name": "BargeDraft",
+  "description": "Kalkulator Draft Survey Tongkang (4-Titik & 6-Titik) Offline — Marine & Cargo Surveyor",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1B365D",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231B365D'/%3E%3Cpath d='M36 112 L52 140 L140 140 L158 104 L36 104 Z' fill='%23F59E0B'/%3E%3Crect x='54' y='78' width='84' height='26' rx='4' fill='%23E2E8F0'/%3E%3Cpath d='M20 128 Q56 116 96 128 T172 128' stroke='%2338BDF8' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231B365D'/%3E%3Cpath d='M96 298 L138 372 L374 372 L422 276 L96 276 Z' fill='%23F59E0B'/%3E%3Crect x='144' y='208' width='224' height='68' rx='10' fill='%23E2E8F0'/%3E%3Cpath d='M54 342 Q150 310 256 342 T458 342' stroke='%2338BDF8' stroke-width='18' fill='none' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
