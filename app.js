@@ -670,7 +670,8 @@
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" type="button" data-action="printReport">🖨️ Cetak / Export PDF</button>
-          <button class="btn btn-accent" type="button" data-action="copySummaryText">📋 Copy Ringkasan (WA)</button>
+          <button class="btn btn-accent" type="button" data-action="shareSummaryText">📤 Bagikan (WA)</button>
+          <button class="btn btn-outline" type="button" data-action="copySummaryText">📋 Copy Teks</button>
         </div>
       </div>
       ${bodyHtml}
@@ -1294,10 +1295,10 @@
     showToast('Survey tersimpan di riwayat ✅');
   }
 
-  function copyWhatsAppSummary() {
+  function buildSummaryText() {
     const p = state.survey.particulars;
     const r = compute();
-    const txt = [
+    return [
       `*DRAFT SURVEY REPORT — ${p.operation}*`,
       `Barge/Tug: ${p.bargeName || '-'}`,
       `Port: ${p.port || '-'}`,
@@ -1308,11 +1309,64 @@
       `Barge Constant: ${fmt.mt(r.summary.bargeConstant)} MT`,
       `B/L: ${fmt.mt(r.summary.blWeight)} MT (Diff: ${fmt.mt(r.summary.discrepancyMt)} MT / ${fmt.pct(r.summary.discrepancyPct)})`,
     ].join('\n');
+  }
 
+  function copyFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? 'Ringkasan disalin (siap paste ke WA)!' : 'Gagal menyalin teks.');
+    } catch (_) {
+      showToast('Gagal menyalin teks.');
+    }
+  }
+
+  function copyWhatsAppSummary() {
+    const txt = buildSummaryText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast('Ringkasan disalin (siap paste ke WA)!'));
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('Ringkasan disalin (siap paste ke WA)!'))
+        .catch(() => copyFallback(txt));
     } else {
-      showToast('Browser tidak mendukung clipboard otomatis.');
+      copyFallback(txt);
+    }
+  }
+
+  function shareWhatsAppSummary() {
+    const txt = buildSummaryText();
+    const title = `Draft Survey - ${state.survey.particulars.bargeName || 'Barge'}`;
+    if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+      window.AndroidBridge.shareText(title, txt);
+    } else if (navigator.share) {
+      navigator.share({ title, text: txt }).catch(() => copyWhatsAppSummary());
+    } else {
+      copyWhatsAppSummary();
+    }
+  }
+
+  function handlePrintReport() {
+    const subLabel =
+      state.reportSubTab === 'initial'
+        ? 'Initial'
+        : state.reportSubTab === 'final'
+        ? 'Final'
+        : 'Summary';
+    const bargeSafe = (state.survey.particulars.bargeName || 'Barge')
+      .replace(/[^a-zA-Z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '');
+    const jobName = `BargeDraft_${subLabel}_${bargeSafe || 'Report'}`;
+
+    if (window.AndroidBridge && typeof window.AndroidBridge.printReport === 'function') {
+      window.AndroidBridge.printReport(jobName);
+    } else {
+      window.print();
     }
   }
 
@@ -1376,7 +1430,9 @@
       persistCurrent();
       renderActiveTab();
     } else if (action === 'printReport') {
-      window.print();
+      handlePrintReport();
+    } else if (action === 'shareSummaryText') {
+      shareWhatsAppSummary();
     } else if (action === 'copySummaryText') {
       copyWhatsAppSummary();
     } else if (action === 'clearSig') {

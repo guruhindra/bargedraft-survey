@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bargedraft-v2';
+const CACHE_NAME = 'bargedraft-v3';
 const ASSETS = [
   './',
   './index.html',

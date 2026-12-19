@@ -868,6 +868,11 @@ body.dark details.helper-box summary {
 }
 
 /* Print / PDF Styles */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
 @media print {
   body {
     background: #FFFFFF !important;
@@ -894,6 +899,10 @@ body.dark details.helper-box summary {
     border: none;
     box-shadow: none;
     border-radius: 0;
+  }
+  .report-sec, .sig-grid, .hull-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .report-banner {
     background: #1B365D !important;
